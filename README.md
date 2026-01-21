@@ -95,7 +95,7 @@ The data pipeline is divided into **three main steps**.
 ### 3. Asset-Level Metrics
 - `create_asset_metrics.py` aggregates the data by asset and calculates:
   - **Annualized Return** (mean daily return × 252)
-  - **Annualized Volatility** (standard deviation × √252)
+  - **Annualized Volatility** (standard deviation × $\sqrt{252}$)
   - **Value at Risk (95%)** (5th percentile of daily returns)
   - **Risk-Adjusted Return** (return divided by volatility)
 - The output is saved as `asset_metrics.csv`
@@ -187,6 +187,7 @@ The dashboard updates automatically when the CSV files are regenerated and refre
 
 - **Enhanced Tableau Interactivity**  
   Add parameters, filters, or tooltips in Tableau to allow users to explore assets and time periods dynamically.
+
 
 
 
