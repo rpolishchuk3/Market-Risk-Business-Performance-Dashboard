@@ -134,7 +134,7 @@ The dashboard updates automatically when the CSV files are regenerated and refre
    ```bash
     python main.py
 4. Open the Tableau file:
-    `tableau/market_risk_dashboard.twbx`
+    `tableau/Portfolio Risk & Performance Dashboard.twbx`
 
 > **Note:** Refresh the data sources in Tableau if needed
 
@@ -187,3 +187,4 @@ The dashboard updates automatically when the CSV files are regenerated and refre
 
 - **Enhanced Tableau Interactivity**  
   Add parameters, filters, or tooltips in Tableau to allow users to explore assets and time periods dynamically.
+
