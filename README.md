@@ -39,7 +39,7 @@ All data processing and calculations are done in **Python**, while **Tableau** i
 The project is executed through a single entry point (`main.py`), which orchestrates the following steps:
 
 1. **Raw Data Collection**
-   `create_raw_data.py` downloads historical stock price data for selected assets (SPY, AAPL, NVDA, MSFT) using `pandas_datareader`.  
+   `create_raw_data.py` downloads historical stock price data from [Stooq](https://stooq.com) for selected assets (SPY, AAPL, NVDA, MSFT) using `pandas_datareader`.  
    The cleaned price data is saved as `prices_raw.csv`.
    
 3. **Time-Series Processing**
@@ -95,7 +95,7 @@ The data pipeline is divided into **three main steps**.
 ### 3. Asset-Level Metrics
 - `create_asset_metrics.py` aggregates the data by asset and calculates:
   - **Annualized Return** (mean daily return × 252)
-  - **Annualized Volatility** (standard deviation × √252)
+  - **Annualized Volatility** (standard deviation × $\sqrt{252}$)
   - **Value at Risk (95%)** (5th percentile of daily returns)
   - **Risk-Adjusted Return** (return divided by volatility)
 - The output is saved as `asset_metrics.csv`
@@ -134,7 +134,7 @@ The dashboard updates automatically when the CSV files are regenerated and refre
    ```bash
     python main.py
 4. Open the Tableau file:
-    `tableau/market_risk_dashboard.twbx`
+    `tableau/Portfolio Risk & Performance Dashboard.twbx`
 
 > **Note:** Refresh the data sources in Tableau if needed
 
@@ -187,3 +187,7 @@ The dashboard updates automatically when the CSV files are regenerated and refre
 
 - **Enhanced Tableau Interactivity**  
   Add parameters, filters, or tooltips in Tableau to allow users to explore assets and time periods dynamically.
+
+
+
+
