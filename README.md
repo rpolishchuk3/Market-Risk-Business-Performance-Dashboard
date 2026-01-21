@@ -39,8 +39,8 @@ All data processing and calculations are done in **Python**, while **Tableau** i
 The project is executed through a single entry point (`main.py`), which orchestrates the following steps:
 
 1. **Raw Data Collection**
-   `create_raw_data.py` downloads historical stock price data for selected assets (SPY, AAPL, NVDA, MSFT) using `pandas_datareader`.  
-   The cleaned price data is saved as `prices_raw.csv` from [Stooq](https://stooq.com).
+   `create_raw_data.py` downloads historical stock price data from [Stooq](https://stooq.com) for selected assets (SPY, AAPL, NVDA, MSFT) using `pandas_datareader`.  
+   The cleaned price data is saved as `prices_raw.csv`.
    
 3. **Time-Series Processing**
    `create_timeseries.py` processes the raw price data and computes time-series metrics, including:
@@ -187,5 +187,6 @@ The dashboard updates automatically when the CSV files are regenerated and refre
 
 - **Enhanced Tableau Interactivity**  
   Add parameters, filters, or tooltips in Tableau to allow users to explore assets and time periods dynamically.
+
 
 
