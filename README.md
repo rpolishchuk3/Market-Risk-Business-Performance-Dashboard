@@ -120,7 +120,7 @@ The Tableau dashboard provides a visual summary of the results from Python. It i
 
 The dashboard updates automatically when the CSV files are regenerated and refreshed.
 
-![Portfolio Performance & Risk Dashboard](img/Portfolio Risk & Performance Analysis.png)
+![Portfolio Performance & Risk Dashboard](img/portfolio_risk_perfomance_analysis.png)
 
 ---
 
@@ -187,6 +187,7 @@ The dashboard updates automatically when the CSV files are regenerated and refre
 
 - **Enhanced Tableau Interactivity**  
   Add parameters, filters, or tooltips in Tableau to allow users to explore assets and time periods dynamically.
+
 
 
 
