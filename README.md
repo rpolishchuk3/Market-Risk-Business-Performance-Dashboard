@@ -27,10 +27,11 @@ All data processing and calculations are done in **Python**, while **Tableau** i
 
 ---
 
-## Tools Used
-- **Python** (pandas, NumPy)
-- **Tableau Public**
-- **pandas-datareader** (for fetching stock data)
+## Tools & Skills Used
+- Python (pandas, NumPy)
+- Financial risk metrics (returns, volatility, VaR)
+- Time-series analysis
+- Tableau (interactive dashboards)
 
 ---
 
@@ -124,6 +125,29 @@ The dashboard updates automatically when the CSV files are regenerated and refre
 
 ---
 
+## Key Insights
+
+- **NVDA delivered the highest performance but with elevated risk**  
+  NVDA achieved the best annual return (≈81%) and the highest risk-adjusted return (≈1.59), significantly outperforming other assets. However, this came with the highest volatility, indicating greater downside risk alongside strong upside potential.
+
+- **SPY offered the best balance between risk and return**  
+  SPY showed moderate annual returns with relatively low volatility and a strong risk-adjusted return (≈1.26), making it the most stable and diversified option among the assets analyzed.
+
+- **AAPL and MSFT underperformed on a risk-adjusted basis**  
+  Despite positive returns, both AAPL (≈0.84) and MSFT (≈0.73) exhibited weaker risk-adjusted performance compared to NVDA and SPY, suggesting less efficient compensation for the level of risk taken.
+
+- **Portfolio downside risk remained contained**  
+  The worst 95% Value at Risk (VaR) of approximately **-4.69%** indicates that extreme losses were limited, even during periods of heightened market volatility.
+
+- **Higher returns were strongly correlated with higher volatility**  
+  The risk-return scatter plot highlights a clear positive relationship between volatility and returns, reinforcing the trade-off between risk and reward in equity portfolios.
+
+- **Time-series analysis reveals distinct growth patterns**  
+  Cumulative return trends show NVDA’s strong long-term momentum, while SPY, AAPL, and MSFT followed more stable but slower growth trajectories.
+
+
+---
+
 ## How to Run the Project
 
 1. Clone the repository
@@ -187,6 +211,7 @@ The dashboard updates automatically when the CSV files are regenerated and refre
 
 - **Enhanced Tableau Interactivity**  
   Add parameters, filters, or tooltips in Tableau to allow users to explore assets and time periods dynamically.
+
 
 
 
