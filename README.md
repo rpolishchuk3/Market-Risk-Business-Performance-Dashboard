@@ -121,7 +121,7 @@ The Tableau dashboard provides a visual summary of the results from Python. It i
 
 The dashboard updates automatically when the CSV files are regenerated and refreshed.
 
-The image below shows how different stocks perform over time and how much risk is taken to achieve those returns. You can also visit [this public link](https://stooq.com) to see and explore the dashboard interactively.
+The image below shows how different stocks perform over time and how much risk is taken to achieve those returns. You can also visit [this public link](https://public.tableau.com/app/profile/robert.polishchuk/viz/PortfolioPerformanceRiskDashboard/PortfolioRiskPerformanceAnalysis) to see and explore the dashboard interactively.
 
 ![Portfolio Performance & Risk Dashboard](img/portfolio_risk_perfomance_analysis.png)
 
@@ -213,6 +213,7 @@ The image below shows how different stocks perform over time and how much risk i
 
 - **Enhanced Tableau Interactivity**  
   Add parameters, filters, or tooltips in Tableau to allow users to explore assets and time periods dynamically.
+
 
 
 
