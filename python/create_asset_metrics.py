@@ -21,10 +21,12 @@ def create_asset_metrics(
     metrics["risk_adjusted_return"] = (
         metrics["annualized_return"] / metrics["annualized_volatility"])
 
+    # Same limits as the Tableau dashboard: below 1.0 is poor, 1.0 to 1.5 is good, 1.5 and up is excellent
     metrics["risk_adjusted_tier"] = pd.cut(
         metrics["risk_adjusted_return"],
-        bins=[-np.inf, 0.8, 1.2, np.inf],
-        labels=["poor", "good", "excellent"],)
+        bins=[-np.inf, 1.0, 1.5, np.inf],
+        labels=["poor", "good", "excellent"],
+        right=False) # a value exactly on a limit goes to the higher tier, like in Tableau
 
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     metrics.to_csv(output_path, index=False)

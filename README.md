@@ -23,7 +23,7 @@ From this data, I:
 - Computed risk and performance metrics for each asset
 - Visualized the results using Tableau
 
-All data processing and calculations are done in **Python**, while **Tableau** is used only for visualization.
+The data processing and risk metrics are done in **Python**. **Tableau** is used for visualization, and it also recalculates the risk-adjusted return and its rating for the KPI view.
 
 ---
 
@@ -39,31 +39,31 @@ All data processing and calculations are done in **Python**, while **Tableau** i
 
 The project is executed through a single entry point (`main.py`), which orchestrates the following steps:
 
-1. **Raw Data Collection**
-   `create_raw_data.py` downloads historical stock price data from [Stooq](https://stooq.com) for selected assets (SPY, AAPL, NVDA, MSFT) using `pandas_datareader`.  
+1. **Raw Data Collection**  
+   `prices_raw.csv` is already saved in the repository, so this step is skipped by default. With `python main.py --download`, `create_raw_data.py` downloads historical stock price data from [Stooq](https://stooq.com) for selected assets (SPY, AAPL, NVDA, MSFT) using `pandas_datareader`.  
    The cleaned price data is saved as `prices_raw.csv`.
-   
-3. **Time-Series Processing**
+
+2. **Time-Series Processing**  
    `create_timeseries.py` processes the raw price data and computes time-series metrics, including:
    - Daily returns  
    - Cumulative returns  
 
    The resulting dataset is saved as `timeseries.csv` and is used for performance-over-time analysis.
 
-4. **Risk & Performance Metrics**
+3. **Risk & Performance Metrics**  
    `create_asset_metrics.py` aggregates the time-series data at the asset level and calculates:
    - Annualized return
    - Annualized volatility
    - Value at Risk (95%)
-   - Risk-adjusted return
+   - Risk-adjusted return and its tier (poor below 1.0, good from 1.0, excellent from 1.5)
 
    These metrics are saved as `asset_metrics.csv` and are used for risk comparison and KPI analysis.
 
-5. **Pipeline Orchestration**
-   `main.py` runs all data processing scripts in the correct order, ensuring that all processed CSV files are refreshed consistently.
+4. **Pipeline Orchestration**  
+   `main.py` runs the processing scripts in the correct order, so all processed CSV files stay consistent.
 
-6. **Visualization**
-   The processed CSV files are connected to a Tableau dashboard (`Portfolio Performance & Risk Dashboard.twbx`), which visualizes:
+5. **Visualization**  
+   The processed CSV files are connected to a Tableau dashboard (`Portfolio Risk & Performance Dashboard.twb`), which visualizes:
    - Asset performance over time  
    - Risk vs. return comparisons  
    - Executive-style KPI indicators  
@@ -78,9 +78,10 @@ The project is executed through a single entry point (`main.py`), which orchestr
 The data pipeline is divided into **three main steps**.
 
 ### 1. Raw Data Generation
-- `create_raw_data.py` downloads historical price data for SPY, AAPL, NVDA, and MSFT using `pandas_datareader`
+- `create_raw_data.py` downloads historical price data for SPY, AAPL, NVDA, and MSFT from January 2, 2024 to December 31, 2025 using `pandas_datareader`
 - The data is cleaned and saved as `prices_raw.csv`
-- The file contains adjusted close prices by date and asset
+- The file contains close prices adjusted for splits and dividends, by date and asset
+- This step only runs with `python main.py --download`, or when `prices_raw.csv` is missing
 
 ---
 
@@ -102,7 +103,7 @@ The data pipeline is divided into **three main steps**.
 - The output is saved as `asset_metrics.csv`
 - This file is used for **scatter plots and KPI indicators**
 
-Running `main.py` executes all steps in sequence and refreshes the processed data.
+Running `main.py` recalculates the processed data from the saved prices.
 
 ---
 
@@ -119,7 +120,7 @@ The Tableau dashboard provides a visual summary of the results from Python. It i
 - **KPI Indicators**  
   High-level metrics such as best annualized return and average volatility
 
-The dashboard updates automatically when the CSV files are regenerated and refreshed.
+To update the dashboard, regenerate the CSV files and refresh the data sources in Tableau.
 
 The image below shows how different stocks perform over time and how much risk is taken to achieve those returns. You can also visit [this public link](https://public.tableau.com/app/profile/robert.polishchuk/viz/PortfolioPerformanceRiskDashboard/PortfolioRiskPerformanceAnalysis) to see and explore the dashboard interactively.
 
@@ -138,11 +139,11 @@ The image below shows how different stocks perform over time and how much risk i
 - **AAPL and MSFT underperformed on a risk-adjusted basis**  
   Despite positive returns, both AAPL (≈0.84) and MSFT (≈0.73) exhibited weaker risk-adjusted performance compared to NVDA and SPY, suggesting less efficient compensation for the level of risk taken.
 
-- **Portfolio downside risk remained contained**  
-  The worst 95% Value at Risk (VaR) of approximately **-4.69%** indicates that extreme losses were limited, even during periods of heightened market volatility.
+- **NVDA also had the largest downside risk**  
+  NVDA had the worst 95% Value at Risk (VaR), about **-4.69%**. This means its daily loss was larger than 4.69% on about 1 trading day in 20. VaR does not limit how bad those days can be: NVDA's worst day was about **-17%**.
 
-- **Higher returns were strongly correlated with higher volatility**  
-  The risk-return scatter plot highlights a clear positive relationship between volatility and returns, reinforcing the trade-off between risk and reward in equity portfolios.
+- **NVDA had both the highest return and the highest volatility**  
+  The other three assets do not follow a clear pattern: SPY had a higher return than MSFT with lower volatility. Four assets are too few to conclude how risk and return are related in general.
 
 - **Time-series analysis reveals distinct growth patterns**  
   Cumulative return trends show NVDA’s strong long-term momentum, while SPY, AAPL, and MSFT followed more stable but slower growth trajectories.
@@ -155,14 +156,20 @@ The image below shows how different stocks perform over time and how much risk i
 1. Clone the repository
 2. Install required Python packages:
    ```bash
-   pip install pandas numpy pandas_datareader
+   pip install pandas numpy
+   ```
 3. Run the data pipeline:
    ```bash
-    python main.py
-4. Open the Tableau file:
-    `tableau/Portfolio Risk & Performance Dashboard.twbx`
+   python main.py
+   ```
+4. (Optional) Download fresh prices from Stooq instead of using the saved file:
+   ```bash
+   pip install pandas_datareader
+   python main.py --download
+   ```
+5. Open the Tableau file: `tableau/Portfolio Risk & Performance Dashboard.twb`
 
-> **Note:** Refresh the data sources in Tableau if needed
+> **Note:** The workbook stores the file paths from my computer. If Tableau cannot find the data, select `asset_metrics.csv` and `timeseries.csv` in `data/processed/`. The [public dashboard](https://public.tableau.com/app/profile/robert.polishchuk/viz/PortfolioPerformanceRiskDashboard/PortfolioRiskPerformanceAnalysis) works without any setup.
 
 ---
 
@@ -183,14 +190,14 @@ The image below shows how different stocks perform over time and how much risk i
 - **Simple Risk Models**  
   Risk metrics such as Volatility and Value at Risk (VaR) are calculated using basic historical methods and do not account for extreme market events or changing market conditions.
 
-- **No Transaction Costs or Dividends**  
-  The analysis ignores transaction fees, taxes, and dividend payments, which means the calculated returns may differ from real-world investment outcomes.
+- **No Transaction Costs or Taxes**  
+  The prices are adjusted for dividends, but the analysis ignores transaction fees and taxes, which means the calculated returns may differ from real-world investment outcomes.
 
 - **Static Parameters**  
   The project uses fixed assumptions (e.g., 252 trading days per year, 95% VaR) and does not explore how results change under different parameter choices.
 
-- **Visualization-Only Dashboard**  
-  Tableau is used only for visualization; no calculations or transformations are performed inside Tableau itself.
+- **No Risk-Free Rate**  
+  The risk-adjusted return is return divided by volatility. It is similar to the Sharpe Ratio but does not subtract a risk-free rate.
 
 ---
 
@@ -213,11 +220,3 @@ The image below shows how different stocks perform over time and how much risk i
 
 - **Enhanced Tableau Interactivity**  
   Add parameters, filters, or tooltips in Tableau to allow users to explore assets and time periods dynamically.
-
-
-
-
-
-
-
-
